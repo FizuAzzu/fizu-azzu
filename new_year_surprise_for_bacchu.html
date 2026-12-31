@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Little New Year Surprise 🌷🩵</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        firozi: {
+                            50: '#f0fdfc',
+                            100: '#ccf7f4',
+                            200: '#99ede7',
+                            300: '#5fdad3',
+                            400: '#30c1b9',
+                            500: '#18a39d',
+                            600: '#128280',
+                        },
+                        blush: {
+                            50: '#fff5f7',
+                            100: '#ffe4ea',
+                            200: '#ffc9d6',
+                            300: '#ffa1b8',
+                            400: '#fb7194',
+                        },
+                        cream: '#fdfaf5',
+                        gold: {
+                            300: '#e8d094',
+                            400: '#d4b263',
+                            500: '#b89442',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base aesthetic & smooth background */
+        body {
+            background: linear-gradient(135deg, #f0fdfc 0%, #fdfaf5 45%, #fff5f7 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            color: #2d3748;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle paper grain overlay */
+        .paper-texture {
+            background-image: radial-gradient(rgba(18, 130, 128, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Glass / Scrapbook Card */
+        .scrapbook-card {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 50px -15px rgba(18, 130, 128, 0.12), 0 4px 16px rgba(251, 113, 148, 0.08);
+        }
+
+        /* Polaroid frame styling */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 32px 12px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.02) !important;
+        }
+
+        /* Washi tape effect */
+        .washi-tape {
+            position: absolute;
+            width: 84px;
+            height: 22px;
+            background: rgba(153, 237, 231, 0.55);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            backdrop-filter: blur(2px);
+            z-index: 10;
+        }
+        .washi-pink {
+            background: rgba(255, 201, 214, 0.6);
+        }
+
+        /* Screen transition animations */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .screen.active {
+            display: flex;
+        }
+        .screen.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Floating ambient particles */
+        .ambient-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.65;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle bounce / float for icons */
+        .gentle-float {
+            animation: gentleFloat 3.5s ease-in-out infinite;
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Mini-game scattered letter buttons */
+        .scattered-letter {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #128280;
+            background: linear-gradient(145deg, #ffffff, #f0fdfc);
+            border: 2px solid #99ede7;
+            box-shadow: 0 8px 20px rgba(24, 163, 157, 0.2);
+            cursor: pointer;
+            transition: transform 0.25s ease, opacity 0.3s ease, background 0.2s ease;
+            user-select: none;
+            z-index: 20;
+            animation: pulseSoft 2.4s ease-in-out infinite;
+        }
+        .scattered-letter:active {
+            transform: scale(0.88);
+        }
+        .scattered-letter.collected {
+            transform: scale(0) rotate(25deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes pulseSoft {
+            0%, 100% { box-shadow: 0 8px 20px rgba(24, 163, 157, 0.2); }
+            50% { box-shadow: 0 10px 26px rgba(251, 113, 148, 0.35); }
+        }
+
+        /* Envelope animation */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 220px;
+            margin: 0 auto;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, #ffe4ea, #ffd4df);
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(251, 113, 148, 0.22);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            border-top: 120px solid #ffc9d6;
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.4s;
+            z-index: 3;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.06));
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top right, #fff5f7 49.5%, transparent 50%),
+                        linear-gradient(to top left, #fff0f4 49.5%, transparent 50%);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 96px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: radial-gradient(circle at 30% 30%, #30c1b9, #128280);
+            border-radius: 50%;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(18, 130, 128, 0.35), inset 0 2px 4px rgba(255,255,255,0.4);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+        }
+
+        /* Typewriter cursor */
+        .type-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: #18a39d;
+            margin-left: 2px;
+            vertical-align: middle;
+            animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Fireworks canvas */
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Tulip sway animation */
+        .tulip-sway {
+            transform-origin: bottom center;
+            animation: sway 4s ease-in-out infinite;
+        }
+        .tulip-sway-delay {
+            transform-origin: bottom center;
+            animation: sway 4.5s ease-in-out infinite reverse;
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* Custom scrollbar for letter */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(24, 163, 157, 0.25); border-radius: 99px; }
+
+        /* Button sheen */
+        .btn-primary {
+            background: linear-gradient(135deg, #30c1b9 0%, #18a39d 100%);
+            color: white;
+            box-shadow: 0 10px 24px -6px rgba(24, 163, 157, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -6px rgba(24, 163, 157, 0.5);
+        }
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-soft {
+            background: linear-gradient(135deg, #ffe4ea 0%, #ffc9d6 100%);
+            color: #9b2c4c;
+            box-shadow: 0 8px 20px -6px rgba(251, 113, 148, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-soft:hover {
+            transform: translateY(-2px);
+        }
+        .btn-soft:active {
+            transform: scale(0.98);
+        }
+
+        /* Mood chip selection */
+        .mood-chip {
+            transition: all 0.25s ease;
+            border: 1.5px solid #e2e8f0;
+        }
+        .mood-chip.selected {
+            background: linear-gradient(135deg, #ccf7f4, #ffe4ea);
+            border-color: #30c1b9;
+            color: #0f6866;
+            transform: scale(1.03);
+            box-shadow: 0 6px 16px rgba(24, 163, 157, 0.16);
+        }
+    </style>
+</head>
+<body class="paper-texture flex flex-col items-center justify-between relative">
+
+    <!-- Background Fireworks Canvas (active on celebration screen) -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Floating Ambient Particles Container -->
+    <div id="ambient-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Top Progress Bar & Header -->
+    <header class="w-full max-w-lg px-5 pt-4 pb-2 z-30 flex items-center justify-between">
+        <button id="back-btn" onclick="prevScreen()" class="opacity-0 pointer-events-none text-firozi-600 bg-white/80 hover:bg-white px-3 py-1.5 rounded-full text-xs font-medium shadow-sm border border-firozi-100 transition flex items-center gap-1">
+            ← Back
+        </button>
+
+        <div class="flex-1 mx-4">
+            <div class="h-1.5 w-full bg-white/70 rounded-full overflow-hidden shadow-inner">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-firozi-300 via-blush-300 to-gold-400 rounded-full transition-all duration-500" style="width: 10%;"></div>
+            </div>
+        </div>
+
+        <span id="step-indicator" class="text-[11px] font-semibold tracking-wider text-firozi-600/80 bg-white/70 px-2.5 py-1 rounded-full">
+            1 / 10
+        </span>
+    </header>
+
+    <!-- Main Interactive Container -->
+    <main class="w-full max-w-lg flex-1 flex items-center justify-center px-4 py-4 z-20 relative">
+
+        <!-- ================= SCREEN 1: WELCOME ================= -->
+        <section id="screen-1" class="screen active visible w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-8 sm:p-10 relative overflow-hidden">
+                <div class="washi-tape -top-2 left-10 -rotate-6 rounded-sm"></div>
+                <div class="washi-tape washi-pink -bottom-2 right-10 rotate-3 rounded-sm"></div>
+
+                <div class="text-5xl mb-5 gentle-float select-none">🌷🩵</div>
+                
+                <p class="text-xs uppercase tracking-[0.22em] text-firozi-500 font-semibold mb-3">A little corner of the internet</p>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold text-slate-800 leading-tight mb-4">
+                    Hey, baby…<br>
+                    <span class="italic text-firozi-600">psst, come here.</span>
+                </h1>
+                
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8 max-w-xs mx-auto">
+                    I made a tiny New Year surprise just for you. No pressure, no rush—just something sweet to end 2026 with a smile.
+                </p>
+
+                <button onclick="nextScreen()" class="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2">
+                    Open my surprise ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 2: OUR LITTLE STORY (21 DEC) ================= -->
+        <section id="screen-2" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-6 sm:p-8 relative">
+                <p class="text-xs uppercase tracking-[0.2em] text-gold-500 font-semibold mb-2">Chapter One</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-5">Our Little Story</h2>
+
+                <!-- Polaroid Frame -->
+                <div class="polaroid rounded-md max-w-[260px] mx-auto mb-6 -rotate-2 relative">
+                    <div class="washi-tape washi-pink -top-3 left-1/2 -translate-x-1/2 rotate-2 rounded-sm"></div>
+                    <div class="bg-gradient-to-br from-firozi-100 via-cream to-blush-100 rounded-sm h-40 flex flex-col items-center justify-center p-4">
+                        <span class="text-3xl mb-2">🌙📱</span>
+                        <span class="font-serif text-2xl font-bold text-firozi-600">21 Dec 2026</span>
+                        <span class="text-xs font-medium text-slate-500 mt-1">Around 1:00 – 2:00 AM</span>
+                    </div>
+                    <p class="font-serif italic text-slate-600 text-lg mt-3">"A random Snapchat request"</p>
+                </div>
+
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-7">
+                    Who knew that accepting one random request late at night around 1–2 AM would end up being the nicest plot twist of my entire December?
+                </p>
+
+                <button onclick="nextScreen()" class="btn-primary px-7 py-3 rounded-full text-sm font-semibold">
+                    And then what happened? →
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 3: THE BEGINNING ================= -->
+        <section id="screen-3" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-6 sm:p-8 relative">
+                <p class="text-xs uppercase tracking-[0.2em] text-firozi-500 font-semibold mb-2">Chapter Two</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-4">The Beginning</h2>
+
+                <div class="space-y-3 text-left my-6">
+                    <div class="bg-firozi-50/90 border border-firozi-100 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="text-xl mt-0.5">💬</span>
+                        <div>
+                            <h3 class="font-semibold text-sm text-firozi-600">From "Hey" to daily talks</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">One simple notification slowly turned into the conversations I actually look forward to every day.</p>
+                        </div>
+                    </div>
+                    <div class="bg-blush-50/90 border border-blush-100 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="text-xl mt-0.5">⏳</span>
+                        <div>
+                            <h3 class="font-semibold text-sm text-pink-600">Just 3–4 days later…</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Somehow talking to you felt effortless, like there was no awkward phase at all.</p>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50/80 border border-amber-100 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="text-xl mt-0.5">✨</span>
+                        <div>
+                            <h3 class="font-semibold text-sm text-gold-500">Tiny happy moments</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Your silly replies and random talks quietly made ordinary days feel brighter.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="nextScreen()" class="btn-primary px-7 py-3 rounded-full text-sm font-semibold">
+                    Keep reading →
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 4: GETTING CLOSE & NICKNAMES ================= -->
+        <section id="screen-4" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-6 sm:p-8 relative">
+                <div class="washi-tape -top-2 right-12 rotate-6 rounded-sm"></div>
+                <p class="text-xs uppercase tracking-[0.2em] text-blush-400 font-semibold mb-2">Chapter Three</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-3">Getting Close</h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Even though we haven't known each other for long, talking to you feels like we've known each other for years. And of course… all our little names:
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-2.5 mb-8">
+                    <span class="px-4 py-2 rounded-full bg-firozi-50 border border-firozi-200 text-firozi-600 text-sm font-medium shadow-sm hover:scale-105 transition">baby 🩵</span>
+                    <span class="px-4 py-2 rounded-full bg-blush-50 border border-blush-200 text-pink-600 text-sm font-medium shadow-sm hover:scale-105 transition">babu 🎀</span>
+                    <span class="px-4 py-2 rounded-full bg-cream border border-gold-300 text-gold-500 text-sm font-medium shadow-sm hover:scale-105 transition">jaan ✨</span>
+                    <span class="px-4 py-2 rounded-full bg-firozi-50 border border-firozi-200 text-firozi-600 text-sm font-medium shadow-sm hover:scale-105 transition">betu 🌷</span>
+                    <span class="px-4 py-2 rounded-full bg-blush-50 border border-blush-200 text-pink-600 text-sm font-medium shadow-sm hover:scale-105 transition">beta 🤍</span>
+                    <span class="px-4 py-2 rounded-full bg-gradient-to-r from-firozi-100 to-blush-100 border border-firozi-200 text-slate-700 text-sm font-semibold shadow-sm hover:scale-105 transition">bachaww 🥹</span>
+                </div>
+
+                <button onclick="nextScreen()" class="btn-primary px-7 py-3 rounded-full text-sm font-semibold">
+                    Quick fun quiz? 😌
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 5: INTERACTIVE QUIZ ================= -->
+        <section id="screen-5" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-6 sm:p-8 relative">
+                <p class="text-xs uppercase tracking-[0.2em] text-firozi-500 font-semibold mb-1">Mini Quiz</p>
+                <h2 class="font-serif text-3xl font-bold text-slate-800 mb-2">Let's see if you remember!</h2>
+                <p class="text-xs text-slate-500 mb-5">Totally playful — feel free to tap or skip anytime.</p>
+
+                <div id="quiz-container" class="text-left bg-white/70 rounded-2xl p-5 border border-firozi-100 mb-5 min-h-[200px] flex flex-col justify-between">
+                    <div>
+                        <span id="quiz-progress" class="text-[11px] font-bold uppercase tracking-wider text-gold-500">Question 1 of 3</span>
+                        <h3 id="quiz-question" class="font-serif text-xl sm:text-2xl font-semibold text-slate-800 mt-1 mb-4">
+                            When did you accept my random Snapchat request?
+                        </h3>
+                        <div id="quiz-options" class="space-y-2.5"></div>
+                    </div>
+                    <p id="quiz-feedback" class="text-xs sm:text-sm font-medium mt-4 min-h-[20px]"></p>
+                </div>
+
+                <div class="flex items-center justify-center gap-3">
+                    <button id="quiz-skip-btn" onclick="nextScreen()" class="text-xs text-slate-500 hover:text-firozi-600 underline underline-offset-4 px-3 py-2">
+                        Skip to next
+                    </button>
+                    <button id="quiz-next-btn" onclick="nextQuizOrScreen()" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold hidden">
+                        Next →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 6: NAME COMPLETION MINI-GAME ================= -->
+        <section id="screen-6" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+                <p class="text-xs uppercase tracking-[0.2em] text-blush-400 font-semibold mb-1">Little Game</p>
+                <h2 class="font-serif text-3xl font-bold text-slate-800 mb-2">Tap the floating letters!</h2>
+                <p id="game-subtitle" class="text-xs sm:text-sm text-slate-500 mb-4">
+                    Collect all 4 letters to spell a name…
+                </p>
+
+                <!-- Collected slots -->
+                <div id="collected-slots" class="flex justify-center gap-2.5 mb-5">
+                    <div class="slot w-11 h-12 rounded-xl border-2 border-dashed border-firozi-300 bg-firozi-50/50 flex items-center justify-center font-serif text-2xl font-bold text-firozi-600 transition-all"></div>
+                    <div class="slot w-11 h-12 rounded-xl border-2 border-dashed border-firozi-300 bg-firozi-50/50 flex items-center justify-center font-serif text-2xl font-bold text-firozi-600 transition-all"></div>
+                    <div class="slot w-11 h-12 rounded-xl border-2 border-dashed border-firozi-300 bg-firozi-50/50 flex items-center justify-center font-serif text-2xl font-bold text-firozi-600 transition-all"></div>
+                    <div class="slot w-11 h-12 rounded-xl border-2 border-dashed border-firozi-300 bg-firozi-50/50 flex items-center justify-center font-serif text-2xl font-bold text-firozi-600 transition-all"></div>
+                    <div id="slot-r" class="w-11 h-12 rounded-xl border-2 border-dashed border-blush-300 bg-blush-50/60 flex items-center justify-center font-serif text-2xl font-bold text-blush-400 opacity-0 scale-75 transition-all duration-500">?</div>
+                </div>
+
+                <!-- Interactive scatter arena -->
+                <div id="letter-arena" class="relative w-full h-48 rounded-2xl bg-gradient-to-br from-firozi-50/70 via-white/60 to-blush-50/70 border border-white mb-4 overflow-hidden">
+                    <!-- Letters injected via JS -->
+                </div>
+
+                <!-- Reveal Stage 1 -->
+                <div id="game-reveal-1" class="hidden space-y-4 py-2">
+                    <p class="font-serif text-2xl font-bold text-slate-800">
+                        “A Z H A… wait a second.<br>
+                        <span class="text-firozi-600 italic">Where did the R go?”</span>
+                    </p>
+                    <button onclick="revealMissingR()" class="btn-soft px-6 py-3 rounded-full text-sm font-semibold">
+                        Kya hua? Ho raha kya? 😭
+                    </button>
+                </div>
+
+                <!-- Reveal Stage 2 -->
+                <div id="game-reveal-2" class="hidden space-y-5 py-2">
+                    <div class="bg-gradient-to-r from-firozi-50 to-blush-50 border border-firozi-200 rounded-2xl p-5 shadow-inner">
+                        <p class="font-serif text-xl sm:text-2xl font-semibold text-slate-800 leading-relaxed">
+                            “Arre babe, <span class="text-firozi-600 font-bold">R</span> toh missing hi rahega… Mujhe complete toh aap hi karti ho. Aapke saath hi toh complete hoon. 🥹❤️”
+                        </p>
+                    </div>
+                    <button onclick="nextScreen()" class="btn-primary px-7 py-3 rounded-full text-sm font-semibold">
+                        Aww okay, next →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 7: OUR 2027 MOOD ================= -->
+        <section id="screen-7" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-6 sm:p-8 relative">
+                <p class="text-xs uppercase tracking-[0.2em] text-gold-500 font-semibold mb-1">Looking Ahead</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-2">Our 2027 Mood</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mb-6">
+                    Pick the kind of memories & happiness you want more of in 2027 (tap as many as you like ✨):
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-2.5 mb-6" id="mood-chips">
+                    <button onclick="toggleMood(this)" class="mood-chip bg-white/90 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-700">🌙 Late night talks</button>
+                    <button onclick="toggleMood(this)" class="mood-chip bg-white/90 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-700">😂 Endless laughing</button>
+                    <button onclick="toggleMood(this)" class="mood-chip bg-white/90 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-700">🕊️ Peaceful days</button>
+                    <button onclick="toggleMood(this)" class="mood-chip bg-white/90 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-700">🌷 Little surprises</button>
+                    <button onclick="toggleMood(this)" class="mood-chip bg-white/90 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-700">🩵 More firozi vibes</button>
+                    <button onclick="toggleMood(this)" class="mood-chip bg-white/90 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-700">📸 Cute memories</button>
+                    <button onclick="toggleMood(this)" class="mood-chip bg-white/90 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-700">☕ Cozy conversations</button>
+                </div>
+
+                <p id="mood-note" class="text-xs italic text-firozi-600 min-h-[20px] mb-5">
+                    Zero pressure, just wishing you the happiest year ahead.
+                </p>
+
+                <button onclick="nextScreen()" class="btn-primary px-7 py-3 rounded-full text-sm font-semibold">
+                    Continue →
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 8: HEARTFELT SECTION ================= -->
+        <section id="screen-8" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-7 sm:p-9 relative">
+                <div class="washi-tape -top-2 left-12 -rotate-3 rounded-sm"></div>
+                <p class="text-xs uppercase tracking-[0.2em] text-firozi-500 font-semibold mb-3">A Honest Note</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-5 leading-tight">
+                    Thank you for bringing<br><span class="italic text-firozi-600">colour back.</span>
+                </h2>
+
+                <div class="bg-gradient-to-b from-white to-firozi-50/40 rounded-2xl p-6 border border-firozi-100 text-slate-600 text-sm sm:text-base leading-relaxed space-y-4 mb-7">
+                    <p>
+                        Honestly, 2026 was a really difficult year for me. There were plenty of heavy, quiet days where everything just felt grey.
+                    </p>
+                    <p>
+                        And then, right near the end of it, one random Snapchat request turned into smiles, cute nicknames, and conversations that genuinely made things lighter.
+                    </p>
+                    <p class="font-serif italic text-lg text-firozi-600">
+                        “You really were my favourite little plot twist of 2026.”
+                    </p>
+                </div>
+
+                <button onclick="nextScreen()" class="btn-primary px-7 py-3 rounded-full text-sm font-semibold">
+                    I got something for you 🌷
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 9: TULIP SURPRISE ================= -->
+        <section id="screen-9" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+                <p class="text-xs uppercase tracking-[0.2em] text-blush-400 font-semibold mb-1">Because they're your favourite</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-4">For You, Bacchu</h2>
+
+                <!-- Inline SVG Pink & Turquoise Tulips Bouquet -->
+                <div class="flex justify-center items-end h-52 my-2 relative">
+                    <!-- Soft glow behind tulips -->
+                    <div class="absolute w-44 h-44 rounded-full bg-gradient-to-tr from-firozi-200/50 to-blush-200/50 blur-2xl"></div>
+                    
+                    <svg viewBox="0 0 220 220" class="w-52 h-52 relative z-10 overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ribbon tie -->
+                        <path d="M90 185 Q110 175 130 185" stroke="#d4b263" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- Left Turquoise/Firozi Tulip -->
+                        <g class="tulip-sway">
+                            <path d="M106 185 Q80 140 62 90" stroke="#4ba88d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                            <path d="M84 150 Q55 140 50 112 Q78 118 88 142 Z" fill="#63c2a6" opacity="0.85"/>
+                            <!-- Flower head -->
+                            <g transform="translate(60, 78) rotate(-20)">
+                                <path d="M0 24 C-20 24 -22 -4 -10 -16 C-6 -4 0 -18 0 -18 C0 -18 6 -4 10 -16 C22 -4 20 24 0 24 Z" fill="#30c1b9"/>
+                                <path d="M0 24 C-14 24 -12 -6 0 -22 C12 -6 14 24 0 24 Z" fill="#5fdad3"/>
+                                <path d="M0 24 C-8 24 -6 2 0 -10 C6 2 8 24 0 24 Z" fill="#99ede7" opacity="0.7"/>
+                            </g>
+                        </g>
+
+                        <!-- Right Pink Tulip -->
+                        <g class="tulip-sway-delay">
+                            <path d="M114 185 Q140 140 158 92" stroke="#4ba88d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                            <path d="M136 152 Q165 142 170 114 Q142 120 132 144 Z" fill="#63c2a6" opacity="0.85"/>
+                            <!-- Flower head -->
+                            <g transform="translate(160, 80) rotate(20)">
+                                <path d="M0 24 C-20 24 -22 -4 -10 -16 C-6 -4 0 -18 0 -18 C0 -18 6 -4 10 -16 C22 -4 20 24 0 24 Z" fill="#fb7194"/>
+                                <path d="M0 24 C-14 24 -12 -6 0 -22 C12 -6 14 24 0 24 Z" fill="#ffa1b8"/>
+                                <path d="M0 24 C-8 24 -6 2 0 -10 C6 2 8 24 0 24 Z" fill="#ffc9d6" opacity="0.75"/>
+                            </g>
+                        </g>
+
+                        <!-- Center Tall Firozi & Blush Tulip -->
+                        <g class="tulip-sway">
+                            <path d="M110 190 Q110 130 110 68" stroke="#3d967c" stroke-width="5" fill="none" stroke-linecap="round"/>
+                            <path d="M108 165 Q78 135 88 100 Q105 128 110 160 Z" fill="#4ba88d"/>
+                            <path d="M112 162 Q142 132 134 98 Q116 125 110 158 Z" fill="#52b89a"/>
+                            <!-- Center Flower head -->
+                            <g transform="translate(110, 56)">
+                                <path d="M0 28 C-24 28 -26 -4 -12 -18 C-7 -4 0 -20 0 -20 C0 -20 7 -4 12 -18 C26 -4 24 28 0 28 Z" fill="#18a39d"/>
+                                <path d="M0 28 C-16 28 -14 -8 0 -26 C14 -8 16 28 0 28 Z" fill="#ffa1b8"/>
+                                <path d="M0 28 C-9 28 -7 4 0 -10 C7 4 9 28 0 28 Z" fill="#ffe4ea" opacity="0.8"/>
+                            </g>
+                        </g>
+
+                        <!-- Gold Bow -->
+                        <circle cx="110" cy="182" r="5" fill="#d4b263"/>
+                        <path d="M108 182 Q95 170 92 184 Q98 190 108 182 Z" fill="#e8d094"/>
+                        <path d="M112 182 Q125 170 128 184 Q122 190 112 182 Z" fill="#e8d094"/>
+                    </svg>
+                </div>
+
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-7 px-2">
+                    Pink and firozi tulips that will never wilt—just a tiny reminder that you deserve soft, peaceful, and happy things always. 🌷🩵
+                </p>
+
+                <button onclick="nextScreen()" class="btn-primary px-7 py-3 rounded-full text-sm font-semibold">
+                    One last surprise ✨🎆
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 10: HAPPY NEW YEAR + SECRET MIDNIGHT LETTER ================= -->
+        <section id="screen-10" class="screen w-full flex-col items-center text-center">
+            <div class="scrapbook-card w-full rounded-[2rem] p-6 sm:p-8 relative">
+                <p class="text-xs uppercase tracking-[0.22em] text-gold-500 font-semibold mb-2">Cheers to 2027</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-slate-800 leading-tight mb-2">
+                    Happy New Year,<br>
+                    <span class="text-firozi-600">Bacchu! 🌷🩵</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-6">
+                    May 2027 be super kind, bright, and full of smiles for you.
+                </p>
+
+                <!-- Countdown Box (Hidden once unlocked) -->
+                <div id="countdown-box" class="bg-gradient-to-br from-firozi-50 to-blush-50 border border-firozi-200 rounded-2xl p-5 mb-6">
+                    <p class="text-xs uppercase tracking-widest text-firozi-600 font-semibold mb-2">🔒 Secret Midnight Letter</p>
+                    <p class="text-xs text-slate-600 mb-3">Unlocks automatically on 1 January 2027, 12:00 AM IST</p>
+                    <div class="flex justify-center gap-3 text-slate-800" id="timer-display">
+                        <div class="bg-white/90 rounded-xl px-3 py-2 min-w-[54px] shadow-sm">
+                            <div id="cd-days" class="font-serif text-2xl font-bold text-firozi-600">00</div>
+                            <div class="text-[10px] uppercase text-slate-500">Days</div>
+                        </div>
+                        <div class="bg-white/90 rounded-xl px-3 py-2 min-w-[54px] shadow-sm">
+                            <div id="cd-hours" class="font-serif text-2xl font-bold text-firozi-600">00</div>
+                            <div class="text-[10px] uppercase text-slate-500">Hrs</div>
+                        </div>
+                        <div class="bg-white/90 rounded-xl px-3 py-2 min-w-[54px] shadow-sm">
+                            <div id="cd-mins" class="font-serif text-2xl font-bold text-firozi-600">00</div>
+                            <div class="text-[10px] uppercase text-slate-500">Min</div>
+                        </div>
+                        <div class="bg-white/90 rounded-xl px-3 py-2 min-w-[54px] shadow-sm">
+                            <div id="cd-secs" class="font-serif text-2xl font-bold text-pink-500">00</div>
+                            <div class="text-[10px] uppercase text-slate-500">Sec</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Envelope Interaction Area -->
+                <div id="envelope-section" class="mb-6">
+                    <div id="envelope-wrapper" class="envelope-wrapper" onclick="handleEnvelopeClick()">
+                        <div class="envelope-body">
+                            <div class="envelope-flap"></div>
+                            <div class="envelope-front"></div>
+                            <div class="wax-seal">💌</div>
+                        </div>
+                    </div>
+                    <p id="envelope-hint" class="text-xs text-slate-500 mt-3 italic">
+                        Locked until midnight IST ✨
+                    </p>
+                </div>
+
+                <!-- Secret Letter Content (Hidden until opened) -->
+                <div id="letter-paper" class="hidden text-left bg-[#fffdf9] border border-gold-300/60 rounded-2xl p-6 sm:p-7 shadow-inner mb-6 relative max-h-[340px] overflow-y-auto">
+                    <div id="typewriter-text" class="font-serif text-lg sm:text-[1.18rem] text-slate-700 leading-relaxed whitespace-pre-line"></div>
+                    <span id="type-cursor" class="type-cursor"></span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <button onclick="replayJourney()" class="btn-soft w-full sm:w-auto px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+                        ↺ Replay from start
+                    </button>
+                    <button id="preview-toggle-btn" onclick="toggleCreatorPreview()" class="text-[11px] text-slate-400 hover:text-firozi-600 border border-dashed border-slate-300 hover:border-firozi-300 px-4 py-2 rounded-full transition">
+                        Creator Preview Mode
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="w-full text-center py-3 text-[11px] text-slate-400 z-20">
+        Made with warmth & tulips 🌷🩵
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. NAVIGATION & PROGRESS STATE
+           ========================================================= */
+        const totalScreens = 10;
+        let currentScreen = 1;
+        let fireworksActive = false;
+
+        function updateUI() {
+            document.querySelectorAll('.screen').forEach((el, idx) => {
+                const screenNum = idx + 1;
+                if (screenNum === currentScreen) {
+                    el.classList.add('active');
+                    // Allow display:flex to paint before animating opacity
+                    requestAnimationFrame(() => {
+                        el.classList.add('visible');
+                    });
+                } else {
+                    el.classList.remove('visible', 'active');
+                }
+            });
+
+            // Progress bar & step badge
+            const progressPct = (currentScreen / totalScreens) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('step-indicator').textContent = `${currentScreen} / ${totalScreens}`;
+
+            // Back button visibility
+            const backBtn = document.getElementById('back-btn');
+            if (currentScreen > 1) {
+                backBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            // Trigger screen-specific behaviors
+            if (currentScreen === 6) {
+                initMiniGameIfNeeded();
+            }
+            if (currentScreen === 10) {
+                fireworksActive = true;
+                startFireworksLoop();
+                checkMidnightStatus();
+            } else {
+                fireworksActive = false;
+            }
+        }
+
+        function nextScreen() {
+            if (currentScreen < totalScreens) {
+                currentScreen++;
+                updateUI();
+            }
+        }
+
+        function prevScreen() {
+            if (currentScreen > 1) {
+                currentScreen--;
+                updateUI();
+            }
+        }
+
+        function replayJourney() {
+            currentScreen = 1;
+            resetQuiz();
+            resetMiniGame();
+            updateUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================
+           2. FLOATING AMBIENT HEARTS, TULIPS & STARS
+           ========================================================= */
+        function createAmbientParticles() {
+            const container = document.getElementById('ambient-container');
+            const emojis = ['🌷', '🩵', '✨', '🤍', '🌸', '⭐'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.className = 'ambient-particle select-none';
+                span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                span.style.left = `${Math.random() * 100}vw`;
+                span.style.fontSize = `${14 + Math.random() * 14}px`;
+                span.style.animationDuration = `${12 + Math.random() * 14}s`;
+                span.style.animationDelay = `${Math.random() * 12}s`;
+                container.appendChild(span);
+            }
+        }
+
+        /* =========================================================
+           3. FUN INTERACTIVE QUIZ (SCREEN 5)
+           ========================================================= */
+        const quizData = [
+            {
+                q: "When did you accept my random Snapchat request?",
+                options: [
+                    { text: "21 Dec 2026, around 1–2 AM 🌙", correct: true, msg: "Spot on! That late-night request started it all. 😌" },
+                    { text: "Some sunny Tuesday afternoon", correct: false, msg: "Hehe nope! It was 21 Dec around 1–2 AM. Cute try though!" }
+                ]
+            },
+            {
+                q: "Which flower is officially the cutest (and your favourite)?",
+                options: [
+                    { text: "Tulips 🌷", correct: true, msg: "Always tulips! Especially pink & firozi ones. 🩵" },
+                    { text: "Sunflowers 🌻", correct: false, msg: "Sunflowers are nice, but we both know it's tulips! 🌷" }
+                ]
+            },
+            {
+                q: "Which colour brings the best vibe to this page?",
+                options: [
+                    { text: "Turquoise / Firozi 🩵", correct: true, msg: "100% yes! Your favourite colour looks pretty good here." },
+                    { text: "Neon Orange 🧡", correct: false, msg: "Definitely not orange! Firozi wins every time. 🩵" }
+                ]
+            }
+        ];
+
+        let quizIdx = 0;
+
+        function renderQuiz() {
+            const item = quizData[quizIdx];
+            document.getElementById('quiz-progress').textContent = `Question ${quizIdx + 1} of ${quizData.length}`;
+            document.getElementById('quiz-question').textContent = item.q;
+            document.getElementById('quiz-feedback').textContent = "";
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optsContainer = document.getElementById('quiz-options');
+            optsContainer.innerHTML = '';
+
+            item.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-4 py-3 rounded-xl border border-firozi-100 bg-white hover:bg-firozi-50 text-sm font-medium text-slate-700 transition flex items-center justify-between";
+                btn.innerHTML = `<span>${opt.text}</span>`;
+                btn.onclick = () => {
+                    const fb = document.getElementById('quiz-feedback');
+                    fb.textContent = opt.msg;
+                    fb.className = `text-xs sm:text-sm font-medium mt-4 ${opt.correct ? 'text-firozi-600' : 'text-pink-500'}`;
+                    btn.classList.add(opt.correct ? 'border-firozi-400' : 'border-blush-300', opt.correct ? 'bg-firozi-50' : 'bg-blush-50');
+                    const nextBtn = document.getElementById('quiz-next-btn');
+                    nextBtn.textContent = quizIdx < quizData.length - 1 ? "Next Question →" : "Continue Surprise →";
+                    nextBtn.classList.remove('hidden');
+                };
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuizOrScreen() {
+            if (quizIdx < quizData.length - 1) {
+                quizIdx++;
+                renderQuiz();
+            } else {
+                nextScreen();
+            }
+        }
+
+        function resetQuiz() {
+            quizIdx = 0;
+            renderQuiz();
+        }
+
+        /* =========================================================
+           4. NAME COMPLETION MINI-GAME (A-Z-H-A)
+           ========================================================= */
+        let collectedLetters = [];
+        let gameInitialized = false;
+        const targetLetters = [
+            { char: 'A', top: '18%', left: '14%' },
+            { char: 'Z', top: '55%', left: '34%' },
+            { char: 'H', top: '15%', left: '62%' },
+            { char: 'A', top: '56%', left: '76%' }
+        ];
+
+        function initMiniGameIfNeeded() {
+            if (gameInitialized) return;
+            gameInitialized = true;
+            resetMiniGame();
+        }
+
+        function resetMiniGame() {
+            collectedLetters = [];
+            const arena = document.getElementById('letter-arena');
+            arena.innerHTML = '';
+            arena.classList.remove('hidden');
+            document.getElementById('game-reveal-1').classList.add('hidden');
+            document.getElementById('game-reveal-2').classList.add('hidden');
+            document.getElementById('game-subtitle').textContent = "Collect all 4 letters to spell a name…";
+
+            const slots = document.querySelectorAll('#collected-slots .slot');
+            slots.forEach(s => {
+                s.textContent = '';
+                s.classList.remove('bg-firozi-100', 'border-firozi-400', 'border-solid');
+                s.classList.add('bg-firozi-50/50', 'border-firozi-300', 'border-dashed');
+            });
+
+            const slotR = document.getElementById('slot-r');
+            slotR.textContent = '?';
+            slotR.classList.add('opacity-0', 'scale-75');
+            slotR.classList.remove('bg-blush-100', 'border-solid', 'border-blush-400');
+
+            targetLetters.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'scattered-letter';
+                btn.textContent = item.char;
+                btn.style.top = item.top;
+                btn.style.left = item.left;
+                btn.style.animationDelay = `${index * 0.4}s`;
+                btn.onclick = () => collectLetter(btn, item.char);
+                arena.appendChild(btn);
+            });
+        }
+
+        function collectLetter(btn, char) {
+            if (btn.classList.contains('collected')) return;
+            btn.classList.add('collected');
+            collectedLetters.push(char);
+
+            // Fill next slot in order A Z H A
+            const ordered = ['A', 'Z', 'H', 'A'];
+            const slotIdx = collectedLetters.length - 1;
+            const slots = document.querySelectorAll('#collected-slots .slot');
+            if (slots[slotIdx]) {
+                slots[slotIdx].textContent = ordered[slotIdx];
+                slots[slotIdx].classList.remove('bg-firozi-50/50', 'border-firozi-300', 'border-dashed');
+                slots[slotIdx].classList.add('bg-firozi-100', 'border-firozi-400', 'border-solid');
+            }
+
+            if (collectedLetters.length === 4) {
+                setTimeout(() => {
+                    document.getElementById('letter-arena').classList.add('hidden');
+                    document.getElementById('game-subtitle').textContent = "Wait a minute…";
+                    const slotR = document.getElementById('slot-r');
+                    slotR.classList.remove('opacity-0', 'scale-75');
+                    document.getElementById('game-reveal-1').classList.remove('hidden');
+                }, 450);
+            }
+        }
+
+        function revealMissingR() {
+            const slotR = document.getElementById('slot-r');
+            slotR.textContent = 'R';
+            slotR.classList.remove('bg-blush-50/60', 'border-dashed');
+            slotR.classList.add('bg-blush-100', 'border-solid', 'border-blush-400', 'scale-110');
+            document.getElementById('game-reveal-1').classList.add('hidden');
+            document.getElementById('game-reveal-2').classList.remove('hidden');
+            document.getElementById('game-subtitle').textContent = "Hehe caught you! 🥹";
+        }
+
+        /* =========================================================
+           5. 2027 MOOD CHIPS
+           ========================================================= */
+        function toggleMood(el) {
+            el.classList.toggle('selected');
+            const selectedCount = document.querySelectorAll('#mood-chips .selected').length;
+            const note = document.getElementById('mood-note');
+            if (selectedCount === 0) {
+                note.textContent = "Zero pressure, just wishing you the happiest year ahead.";
+            } else if (selectedCount <= 2) {
+                note.textContent = "Love that energy! Hope 2027 gives you tons of this. ✨";
+            } else {
+                note.textContent = "Manifesting all of these for you in 2027! 🌷🩵";
+            }
+        }
+
+        /* =========================================================
+           6. SECRET MIDNIGHT LETTER & IST COUNTDOWN
+           ========================================================= */
+        // Target: 1 January 2027, 12:00:00 AM IST (+05:30)
+        const targetTimeIST = new Date("2027-01-01T00:00:00+05:30").getTime();
+        let isCreatorPreview = false;
+        let letterOpened = false;
+        let typewriterTimer = null;
+
+        const letterMessage = `Dear Bacchu,
+
+I don't know what this new year has planned for us, but I do know one thing — I'm really glad that a random request brought you into my little world.
+
+Maybe we haven't known each other for long, but some conversations just feel familiar. Your silly talks, your little names for me, and the way an ordinary day can become better after talking to you… I hope you know that these things mean something to me.
+
+I don't want to make big promises or rush anything. I just wish that 2027 gives you endless reasons to smile, peaceful days, and every bit of happiness you deserve.
+
+And if life lets us make a few beautiful memories together, I'll be very happy about that too.
+
+Happy New Year, my favourite little plot twist. 🌷🩵
+
+— someone who's really glad he met you ♡`;
+
+        function isLetterUnlocked() {
+            return isCreatorPreview || Date.now() >= targetTimeIST;
+        }
+
+        function checkMidnightStatus() {
+            const now = Date.now();
+            const diff = targetTimeIST - now;
+            const unlocked = isLetterUnlocked();
+
+            const countdownBox = document.getElementById('countdown-box');
+            const hint = document.getElementById('envelope-hint');
+            const previewBtn = document.getElementById('preview-toggle-btn');
+
+            if (unlocked) {
+                countdownBox.classList.add('hidden');
+                if (!letterOpened) {
+                    hint.textContent = isCreatorPreview
+                        ? "Creator Preview Active — tap the envelope to open 💌"
+                        : "It's midnight! Tap the envelope to open your letter 💌";
+                    hint.className = "text-xs font-semibold text-firozi-600 mt-3 animate-pulse";
+                }
+                previewBtn.textContent = isCreatorPreview ? "Exit Preview Mode" : "Unlocked ✨";
+            } else {
+                countdownBox.classList.remove('hidden');
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+                hint.textContent = "Locked until 1 Jan 2027, 12:00 AM IST 🔒";
+                hint.className = "text-xs text-slate-500 mt-3 italic";
+                previewBtn.textContent = "Creator Preview Mode";
+            }
+        }
+
+        function handleEnvelopeClick() {
+            if (!isLetterUnlocked()) {
+                const wrapper = document.getElementById('envelope-wrapper');
+                wrapper.style.transform = 'translateX(-6px)';
+                setTimeout(() => wrapper.style.transform = 'translateX(6px)', 80);
+                setTimeout(() => wrapper.style.transform = 'translateX(0)', 160);
+                return;
+            }
+            if (letterOpened) return;
+            letterOpened = true;
+            document.getElementById('envelope-wrapper').classList.add('open');
+            document.getElementById('envelope-hint').textContent = "Opening your letter…";
+
+            setTimeout(() => {
+                document.getElementById('envelope-section').classList.add('hidden');
+                document.getElementById('letter-paper').classList.remove('hidden');
+                startTypewriter();
+            }, 900);
+        }
+
+        function startTypewriter() {
+            clearInterval(typewriterTimer);
+            const target = document.getElementById('typewriter-text');
+            const cursor = document.getElementById('type-cursor');
+            target.textContent = '';
+            cursor.style.display = 'inline-block';
+
+            let i = 0;
+            typewriterTimer = setInterval(() => {
+                target.textContent += letterMessage.charAt(i);
+                i++;
+                // Auto scroll smoothly as it types
+                const paper = document.getElementById('letter-paper');
+                paper.scrollTop = paper.scrollHeight;
+                if (i >= letterMessage.length) {
+                    clearInterval(typewriterTimer);
+                    cursor.style.display = 'none';
+                }
+            }, 28);
+        }
+
+        function toggleCreatorPreview() {
+            if (Date.now() >= targetTimeIST) return;
+            isCreatorPreview = !isCreatorPreview;
+            if (!isCreatorPreview) {
+                // Reset envelope back to locked state
+                letterOpened = false;
+                clearInterval(typewriterTimer);
+                document.getElementById('envelope-wrapper').classList.remove('open');
+                document.getElementById('envelope-section').classList.remove('hidden');
+                document.getElementById('letter-paper').classList.add('hidden');
+            }
+            checkMidnightStatus();
+        }
+
+        /* =========================================================
+           7. SUBTLE CANVAS FIREWORKS (ON SCREEN 10)
+           ========================================================= */
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let fwLoopId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function spawnFirework() {
+            const colors = ['#30c1b9', '#ffa1b8', '#e8d094', '#99ede7', '#ffc9d6'];
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height * 0.45) + 40;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            for (let i = 0; i < 26; i++) {
+                const angle = (Math.PI * 2 * i) / 26 + (Math.random() * 0.2);
+                const speed = 1.2 + Math.random() * 2.4;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color,
+                    radius: 1.5 + Math.random() * 2
+                });
+            }
+        }
+
+        function animateFireworks() {
+            if (!fireworksActive && particles.length === 0) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                fwLoopId = null;
+                return;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (fireworksActive && Math.random() < 0.045) {
+                spawnFirework();
+            }
+
+            particles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.03; // gentle gravity
+                p.alpha -= 0.015;
+                if (p.alpha <= 0) {
+                    particles.splice(idx, 1);
+                    return;
+                }
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            fwLoopId = requestAnimationFrame(animateFireworks);
+        }
+
+        function startFireworksLoop() {
+            if (!fwLoopId) {
+                spawnFirework();
+                animateFireworks();
+            }
+        }
+
+        /* =========================================================
+           INITIALIZE ON LOAD
+           ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            createAmbientParticles();
+            renderQuiz();
+            checkMidnightStatus();
+            setInterval(checkMidnightStatus, 1000);
+        });
+    </script>
+</body>
+</html>
